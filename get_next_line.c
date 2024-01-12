@@ -6,19 +6,20 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/12 07:07:10 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/12 11:57:12 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/12 19:16:53 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 #include <stdio.h>
+#include <assert.h>
 
 int		ft_strlen(char *str)
 {
 	int	i;
 
 	i = 0;
-	while (*str)
+	while (str[i])
 		i++;
 	return (i);
 }
@@ -75,14 +76,54 @@ t_list *ft_lstsplit(t_list *last)
 	return (new);
 }
 
-char	*ft_lststrcat(t_list *)			
+int ft_lststrlen(t_list *head, t_list *penul)
 {
-	char *newline;
+	int	totlen;
+
+	totlen = 0;
+	if (head == penul)
+	{
+		// printf("here 5\n");
+		totlen = ft_strlen(head->str);
+	}
+	else
+	{
+		while (head != penul->next)
+		{
+			totlen += ft_strlen(head->str);
+			head = head->next;
+		}
+	}
+	return (totlen);
+}
+
+char	*ft_lststrcat(t_list **head, t_list *penul)						// need to free nodes
+{
 	/*
 		- concat strings across lists from head to last - 1
 		- set head to last
 	*/
-	return ()
+	char	*fullline;
+	int		len;
+	int		i;
+	int		j;
+
+	// printf("here 4\n");
+	len = ft_lststrlen(*head, penul);
+	// printf("len: %d\n", len);
+	fullline = malloc((len + 2) * sizeof(char));
+	i = 0; 
+	while (i < len)
+	{
+		j = 0;
+		while ((*head)->str[j])
+			fullline[i++] = (*head)->str[j++];
+		*head = (*head)->next;
+	}
+	fullline[i++] = '\n';
+	fullline[i] = '\0';
+	printf("fulline: %s\n", fullline);
+	return (fullline);
 }
 
 char	*get_next_line(int fd)
@@ -96,10 +137,12 @@ char	*get_next_line(int fd)
 	read_r = 1;
 	if (head != 0 && ft_strchr(head->str, '\n'))
 	{
+		// printf("here 1\n");
 		newline = ft_strchr(head->str, '\n');
 	}
 	while (read_r > 0 && !newline)
 	{
+		// printf("here 2\n");
 		last = ft_lstaddnew(&head, 1);
 		read_r = read(fd, last->str, BUFFER_SIZE);								// what if read error here - will strchr give null (this is ok) or error (not ok)?
 		newline = ft_strchr(last->str, '\n');
@@ -107,9 +150,11 @@ char	*get_next_line(int fd)
 	if (read_r >= 0 && newline)													// include case for EOF
 	{
 		// printf("head->str: %s\n last->str: %s\n", head->str, last->str);
+		// assert (head == last);
 		last = ft_lstsplit(last);
-		printf("last->str: %s, head->str: %s\n", last->str, head->str);
-		printf("last->str: %s, head->str: %s\n", last->str, last->prev->str);
+		// printf("here 3\n");
+		// printf("last->str: %s, head->str: %s\n", last->str, head->str);
+		// printf("last->str: %s, head->str: %s\n", last->str, last->prev->str);
 		// create string to return
 	}
 	else if (read_r < 0)
@@ -118,5 +163,5 @@ char	*get_next_line(int fd)
 		// ft_lstclear(head, last); 						// free entire list
 		return (0);
 	}
-	return (ft_lststrcat(&head, last));
+	return (ft_lststrcat(&head, last->prev));
 }
