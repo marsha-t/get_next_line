@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/12 07:07:10 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/12 08:50:54 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/12 11:57:12 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,30 +75,48 @@ t_list *ft_lstsplit(t_list *last)
 	return (new);
 }
 
+char	*ft_lststrcat(t_list *)			
+{
+	char *newline;
+	/*
+		- concat strings across lists from head to last - 1
+		- set head to last
+	*/
+	return ()
+}
+
 char	*get_next_line(int fd)
 {
-	static t_list *head;
-	// char	str[BUFFER_SIZE + 1];
-	t_list	*last;
-	
-	last = ft_lstaddnew(&head, 1);
-	if (read(fd, last->str, BUFFER_SIZE) >= 0)
+	static t_list	*head;
+	t_list			*last;
+	int				read_r;
+	char			*newline;
+
+	newline = 0;															// if head = 0 || head != 0 && !ft_strchr(head, '\n)
+	read_r = 1;
+	if (head != 0 && ft_strchr(head->str, '\n'))
+	{
+		newline = ft_strchr(head->str, '\n');
+	}
+	while (read_r > 0 && !newline)
+	{
+		last = ft_lstaddnew(&head, 1);
+		read_r = read(fd, last->str, BUFFER_SIZE);								// what if read error here - will strchr give null (this is ok) or error (not ok)?
+		newline = ft_strchr(last->str, '\n');
+	}
+	if (read_r >= 0 && newline)													// include case for EOF
 	{
 		// printf("head->str: %s\n last->str: %s\n", head->str, last->str);
-		if (ft_strchr(last->str, '\n'))
-		{
-			last = ft_lstsplit(last);
-			printf("last->str: %s, head->str: %s\n", last->str, head->str);
-			printf("last->str: %s, head->str: %s\n", last->str, last->prev->str);
-
-		}
-
+		last = ft_lstsplit(last);
+		printf("last->str: %s, head->str: %s\n", last->str, head->str);
+		printf("last->str: %s, head->str: %s\n", last->str, last->prev->str);
+		// create string to return
 	}
-	else
+	else if (read_r < 0)
 	{
 		printf("fail");
 		// ft_lstclear(head, last); 						// free entire list
 		return (0);
 	}
-	return (0);
+	return (ft_lststrcat(&head, last));
 }
