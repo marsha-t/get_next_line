@@ -6,12 +6,13 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/10 14:22:27 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/11 10:58:36 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/12 07:45:01 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 #include <stdio.h>
+
 
 int	main(void)
 {
