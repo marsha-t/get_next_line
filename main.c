@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/10 14:22:27 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/13 05:59:00 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/13 09:50:20 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,14 +42,26 @@ int	main(void)
 	// 			printf("strchr is null\n");;
 	// 	}
 	// }
+	// fd_x = open("doesntexist.txt", O_RDONLY);
+	// printf("%d\n", fd_x);
 	
 	if (fd_x > 0 && fd_y > 0)
 	{
-		printf(".%s.", get_next_line(fd_y));
-		printf(".%s.", get_next_line(fd_y));
-		printf(".%s.", get_next_line(fd_y));
-		printf(".%s.", get_next_line(fd_y));
-		printf(".%s.", get_next_line(fd_y));
+		
+		 printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\first call\n");
+		 printf("final: .%s.\n", get_next_line(fd_x));
+		 printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\second call\n");
+		  printf("final: .%s.\n", get_next_line(fd_x));
+		 printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\third call\n");
+		 printf("final: .%s.\n", get_next_line(fd_x));
+		// if (get_next_line(fd_x) == 0)
+		// 	printf("null");
+		
+		// printf(".%s.", get_next_line(fd_y));
+		// printf(".%s.", get_next_line(fd_y));
+		// printf(".%s.", get_next_line(fd_y));
+		// printf(".%s.", get_next_line(fd_y));
+		// printf(".%s.", get_next_line(fd_y));
 
 		// get_next_line(fd_x);
 		// get_next_line(fd_x);
