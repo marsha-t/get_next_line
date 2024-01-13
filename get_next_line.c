@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/12 07:07:10 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/13 10:52:49 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/13 11:45:24 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,14 +75,36 @@ char	*ft_strchr(const char *s, int c)
 	return (0);
 }
 
-void	ft_lstclear(t_list **head)
+// void	ft_lstclear(t_list **head)
+// {
+// 	t_list	*start;
+// 	t_list	*prev;
+
+// 	if (!head || !(*head))
+// 		return ;
+// 	start = (*head)->prev;
+// 	while (start)
+// 	{
+// 		prev = start->prev;
+// 		printf("str to be freed: %s\n", start->str);
+// 		free(start->str);
+// 		start->str = 0;
+// 		free(start);
+// 		start = prev;
+// 	}
+// 	(*head)->prev = 0;
+// }
+
+
+
+void	ft_lstclear(t_list **lst)
 {
 	t_list	*start;
 	t_list	*prev;
 
-	if (!head || !(*head))
+	if (!lst || !(*lst))
 		return ;
-	start = (*head)->prev;
+	start = *lst;
 	while (start)
 	{
 		prev = start->prev;
@@ -92,7 +114,7 @@ void	ft_lstclear(t_list **head)
 		free(start);
 		start = prev;
 	}
-	(*head)->prev = 0;
+	(*lst) = 0;
 }
 
 t_list	*ft_lstaddnew(t_list **head, int csize)
@@ -216,7 +238,7 @@ char	*ft_lststrcat(t_list **head, t_list *last)
 	{
 		printf("head: str: %s, nl: %d, eof: %d\n", (*head)->str, (*head)->nl, (*head)->eof);
 	}
-	ft_lstclear(head);
+	ft_lstclear(&(*head)->prev);
 	return (fullline);
 }
 
@@ -227,6 +249,8 @@ char	*get_next_line(int fd)
 	int				read_r;
 	char			*newline;
 
+	if (fd < 0 || BUFFER_SIZE < 1)
+		return (0);
 	newline = 0;															// if head = 0 || head != 0 && !ft_strchr(head, '\n)
 	read_r = 1;
 	last = head;
@@ -250,8 +274,7 @@ char	*get_next_line(int fd)
 		last = ft_lstsplit(last, newline);
 	else if (read_r < 0)
 	{
-		printf("fail");
-		// ft_lstclear(head, last); 						// free entire list
+		ft_lstclear(&last);
 		return (0);
 	}
 	return (ft_lststrcat(&head, last));

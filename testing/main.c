@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/10 14:22:27 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/13 10:49:10 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/13 11:47:49 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,23 +52,19 @@ int	main(void)
 	// 	 printf("x: .%s.\n", get_next_line(fd_x));
 
 	// }
-	if (fd_x > 0)
-	{
-		printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 1\n");
-		printf("y: .%s.\n", get_next_line(fd_y));
-		printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 2\n");
-		printf("y: .%s.\n", get_next_line(fd_y));
-		printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 3\n");
-		printf("y: .%s.\n", get_next_line(fd_y));
-		printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 4\n");
-		printf("y: .%s.\n", get_next_line(fd_y));
-	}
-		// if (get_next_line(fd_x) == 0)
-		// 	printf("null");
-		
-		
+	// if (fd_y > 0)
+	// {
+	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 1\n");
+	// 	printf("y: .%s.\n", get_next_line(fd_y));
+	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 2\n");
+	// 	printf("y: .%s.\n", get_next_line(fd_y));
+	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 3\n");
+	// 	printf("y: .%s.\n", get_next_line(fd_y));
+	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 4\n");
+	// 	printf("y: .%s.\n", get_next_line(fd_y));
+	// }
 
-	
+
 	/*Test empty file*/
 	// if (fd_z > 0)
 	// {
@@ -84,9 +80,9 @@ int	main(void)
 	// 	}
 	// }
 
-	// Test invalid file
-	// fd_x = open("doesntexist.txt", O_RDONLY);
-	// printf("%d\n", fd_x);
+	// Test errors
+	// printf("%s", get_next_line(-1));
 	
+
 	return (0);
 }
