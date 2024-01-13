@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/12 07:07:10 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/12 19:16:53 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/13 06:06:25 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,21 +45,18 @@ t_list	*ft_lstaddnew(t_list **head, int blank)
 	new = (t_list *)malloc(sizeof(t_list));
 	if (!new)
 		return (0); 
+	new->str = 0;
 	if (blank)
 		new->str = calloc(BUFFER_SIZE + 1, sizeof(char));			// replace with ft_calloc or malloc + null terminate
 	new->next = 0;
-	new->prev = 0;
 	if (!(*head))
-	{
 		*head = new;
-	}
 	else
 	{
 		last = *head;
 		while (last->next)
 			last = last->next;
 		last->next = new;
-		new->prev = last;
 	}
 	return (new);
 }
@@ -76,19 +73,20 @@ t_list *ft_lstsplit(t_list *last)
 	return (new);
 }
 
-int ft_lststrlen(t_list *head, t_list *penul)
+
+int ft_lststrlen(t_list *head, t_list *last)
 {
 	int	totlen;
 
 	totlen = 0;
-	if (head == penul)
+	if (head == last)
 	{
 		// printf("here 5\n");
 		totlen = ft_strlen(head->str);
 	}
 	else
 	{
-		while (head != penul->next)
+		while (head != last)
 		{
 			totlen += ft_strlen(head->str);
 			head = head->next;
@@ -97,19 +95,15 @@ int ft_lststrlen(t_list *head, t_list *penul)
 	return (totlen);
 }
 
-char	*ft_lststrcat(t_list **head, t_list *penul)						// need to free nodes
+char	*ft_lststrcat(t_list **head, t_list *last)						// need to free nodes
 {
-	/*
-		- concat strings across lists from head to last - 1
-		- set head to last
-	*/
 	char	*fullline;
 	int		len;
 	int		i;
 	int		j;
 
 	// printf("here 4\n");
-	len = ft_lststrlen(*head, penul);
+	len = ft_lststrlen(*head, last);
 	// printf("len: %d\n", len);
 	fullline = malloc((len + 2) * sizeof(char));
 	i = 0; 
@@ -122,7 +116,7 @@ char	*ft_lststrcat(t_list **head, t_list *penul)						// need to free nodes
 	}
 	fullline[i++] = '\n';
 	fullline[i] = '\0';
-	printf("fulline: %s\n", fullline);
+	// printf("fulline: %s\n", fullline);
 	return (fullline);
 }
 
@@ -154,7 +148,6 @@ char	*get_next_line(int fd)
 		last = ft_lstsplit(last);
 		// printf("here 3\n");
 		// printf("last->str: %s, head->str: %s\n", last->str, head->str);
-		// printf("last->str: %s, head->str: %s\n", last->str, last->prev->str);
 		// create string to return
 	}
 	else if (read_r < 0)
@@ -163,5 +156,7 @@ char	*get_next_line(int fd)
 		// ft_lstclear(head, last); 						// free entire list
 		return (0);
 	}
-	return (ft_lststrcat(&head, last->prev));
+	// return (ft_lststrcat(&head, last->prev));
+	return (ft_lststrcat(&head, last));
+
 }
