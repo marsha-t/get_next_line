@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/14 14:07:49 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/14 15:04:44 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/14 20:18:22 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,11 @@ int	main(void)
 	// 	printf("null\n");
 	// printf("%s\n", get_next_line(-1));
 
-	int fd = open("nl.txt", O_RDONLY);
+	int fd = open("43_with_nl.txt", O_RDONLY);
 	printf("\\\\\\\\call 1\n");
 	printf("%s\n", get_next_line(fd));
 	printf("\\\\\\\\call 2\n");
-	if (get_next_line(fd) == 0)
-		printf("null\n");
-	// printf("%s\n", get_next_line(fd));
+	printf("%s\n", get_next_line(fd));
 
 	
 	// close (fd);

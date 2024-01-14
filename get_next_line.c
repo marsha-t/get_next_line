@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/12 07:07:10 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/14 15:21:49 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/14 20:50:08 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,11 +87,8 @@ void	ft_lstclear(t_list **lst)
 	while (start)
 	{
 		prev = start->prev;
-		// printf("str to be freed: %s\n", start->str);
-		printf("str to be freed: %p\n", start->str);
 		free(start->str);
 		start->str = 0;
-		printf("node to be freed: %p\n", start);
 		free(start);
 		start = prev;
 	}
@@ -103,15 +100,16 @@ t_list	*ft_lstaddnew(t_list **head, int csize)
 	t_list	*new;
 	t_list	*last;
 
-	printf("\\\\ lstaddnew\n");
 	new = (t_list *)malloc(sizeof(t_list));
 	if (!new)
-		return (0); 
+		return (0);
 	new->next = 0;
 	new->prev = 0;
 	new->nl = 0;
 	new->eof = 0;
 	new->str = ft_calloc(csize, sizeof(char));
+	if (!(new->str))
+		return (0);
 	if (!(*head))
 		*head = new;												// the reason for double pointer
 	else
@@ -131,33 +129,38 @@ t_list *ft_lstsplit(t_list *last, char *newline)
 	int		newlen;
 	int		i;
 	
-	printf("\\\\\\\\split\n");
-	
+	// printf("\\\\\\\\split\n");
 	last->nl = 1;
 	newlen = ft_strlen(last->str) - (newline - last->str) - 1;
-	// *newline = '\0';
-	new = ft_lstaddnew(&last, newlen + 1); 
 	newline++;
-	i = 0;
-	while (newlen--)
+	if (*newline != '\0')
 	{
-		new->str[i] = *(newline + i);
-		i++;
+		new = ft_lstaddnew(&last, newlen + 1);
+		if (!new)
+			return (0);
+		i = 0;
+		while (newlen--)
+		{
+			new->str[i] = *(newline + i);
+			i++;
+		}
+		if (last->eof == 1)
+		{
+			last->eof = 0;
+			new->eof = 1;
+		}
+		*newline = '\0';
+		return (new);
 	}
-	if (last->eof == 1)
-	{
-		last->eof = 0;
-		new->eof = 1;
-	}
-	*newline = '\0';
-	return (new);
+	else
+		return (last);
 }
 
 int ft_lststrlen(t_list *head, t_list *last)
 {
 	int	totlen;
 
-	printf("\\\\\\\\\\strlen\n");
+	// printf("\\\\\\\\\\strlen\n");
 	totlen = 0;
 	if (head == last)
 	{
@@ -165,12 +168,13 @@ int ft_lststrlen(t_list *head, t_list *last)
 	}
 	else
 	{
-		while (head != last)							//note: nl is either in penultimate or last
+		while (head->nl == 0 && head->eof == 0)
+		// while (head != last)							//note: nl is either in penultimate or last
 		{
 			totlen += ft_strlen(head->str);
 			head = head->next;
 		}
-		if (head->nl)
+		if (head->nl || head->eof)						//need to cater for eof also 
 			totlen += ft_strlen(head->str);
 	}
 	return (totlen);
@@ -183,32 +187,28 @@ char	*ft_lststrcat(t_list **head, t_list *last)
 	int		i;
 	int		j;
 
-	printf("\\\\\\\\strcat\n");
-	printf("lstsize: %d\n", ft_lstsize(*head));
-	if (ft_lstsize(*head) == 1)
-	{
-		printf("head: str: %s, nl: %d, eof: %d\n", (*head)->str, (*head)->nl, (*head)->eof);
-		printf("head addr: %p, head->str: %p\n", (*head), (*head)->str);
-	}
-	if (ft_lstsize(*head) == 2)
-	{
-		printf("head addr: %p, head->str: %p\n", (*head), (*head)->str);
-		printf("last addr: %p, last->str: %p\n", (last), (last)->str);
-	
-	
+	// printf("\\\\\\\\strcat\n");
+	// printf("lstsize: %d\n", ft_lstsize(*head));
+	// if (ft_lstsize(*head) == 1)
+	// {
+	// 	printf("head: str: %s, nl: %d, eof: %d\n", (*head)->str, (*head)->nl, (*head)->eof);
+	// 	printf("head addr: %p, head->str: %p\n", (*head), (*head)->str);
+	// }
+	// if (ft_lstsize(*head) == 2)
+	// {
 	// 	printf("head: str: %s, nl: %d, eof: %d\n", (*head)->str, (*head)->nl, (*head)->eof);
 	// 	printf("last: str: %s, nl: %d, eof: %d\n", (last)->str, (last)->nl, (last)->eof);
+	// }
+	// if (ft_lstsize(*head) == 3)
+	// {
+	// 	printf("head: str: %s, nl: %d, eof: %d\n", (*head)->str, (*head)->nl, (*head)->eof);
 	// 	printf("last->prev: str: %s, nl: %d, eof: %d\n", (last)->prev->str, (last)->prev->nl, (last)->prev->eof);
-
-	// 	printf("next: str: %s, nl: %d, eof: %d\n", (*head)->next->str, (*head)->next->nl, (*head)->next->eof);
-	// 	printf("head using prev: str: %s, nl: %d, eof: %d\n", (*head)->next->prev->str, (*head)->next->prev->nl, (*head)->next->prev->eof);
-		
-	}
+	// 	printf("last: str: %s, nl: %d, eof: %d\n", (last)->str, (last)->nl, (last)->eof);
+	// }
 	len = ft_lststrlen(*head, last);
-	printf("len:%d\n", len);
+	// printf("len:%d\n", len);
 	if (!len)
 	{
-		printf("free 1\n");
 		ft_lstclear(head);
 		return (0);
 	}
@@ -221,18 +221,14 @@ char	*ft_lststrcat(t_list **head, t_list *last)
 			fullline[i++] = (*head)->str[j++];
 		*head = (*head)->next;
 	}
-	printf("lstsize: %d\n", ft_lstsize(*head));
+	// printf("lstsize: %d\n", ft_lstsize(*head));
 	if (i == len)
-	{
-		printf("free 2\n");
 		ft_lstclear(&(*head)->prev);
-	}
 	else
 	{
 		j = 0;
 		while ((*head)->str[j])
 			fullline[i++] = (*head)->str[j++];
-		printf("free 3\n");
 		ft_lstclear(head);
 	}
 	return (fullline);
@@ -247,7 +243,12 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE < 1)
 		return (0);
-	newline = 0;															// if head = 0 || head != 0 && !ft_strchr(head, '\n)
+	if (read(fd, 0, 0) < 0)
+	{
+		ft_lstclear(&head);
+		return (0);
+	}
+	newline = 0;
 	read_r = 1;
 	last = head;
 	if (head && head->eof == 1)
@@ -274,33 +275,4 @@ char	*get_next_line(int fd)
 		return (0);
 	}
 	return (ft_lststrcat(&head, last));
-}
-
-// #include "get_next_line.h"
-#include <stdio.h>
-
-int	main(void)
-{
-	// Invalid fd
-	// if (get_next_line(-1) == 0)
-	// 	printf("null\n");
-	// printf("%s\n", get_next_line(-1));
-	char *str_r;
-	
-	int fd = open("nl.txt", O_RDONLY);
-	printf("\\\\\\\\call 1\n");
-	str_r = get_next_line(fd);
-	printf("%s\n", str_r);
-	free(str_r);
-	printf("\\\\\\\\call 2\n");
-	str_r = get_next_line(fd);
-	if (str_r == 0)
-		printf("null\n");
-	free(str_r);
-	// printf("%s\n", get_next_line(fd));
-
-	
-	// close (fd);
-	// if (get_next_line(fd) == 0)
-	// 	printf("null\n");
 }

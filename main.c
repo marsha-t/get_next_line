@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/10 14:22:27 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/13 11:47:49 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/14 16:56:50 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ int	main(void)
 	int		fd_x;
 	int		fd_y;
 	int		fd_z;
-	size_t	read_r;
 	char	*str;
 	
 	str = calloc(BUFFER_SIZE + 1, sizeof(char));			// replace with ft_calloc or malloc + null terminate
@@ -27,30 +26,29 @@ int	main(void)
 	fd_x = open("x.txt", O_RDONLY);
 	fd_y = open("y.txt", O_RDONLY);
 	fd_z = open("z.txt", O_RDONLY);
-	printf("%d, %d, %d, %d\n", fd_w, fd_x, fd_y, fd_z);
+	// printf("%d, %d, %d, %d\n", fd_w, fd_x, fd_y, fd_z);
 
 	// if (fd_w > 0)
 	// {
-	// 	 printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 1\n");
-	// 	 printf("w: .%s.\n", get_next_line(fd_w));
-	// 	 printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 2\n");
-	// 	  printf("w: .%s.\n", get_next_line(fd_w));
-	// 	 printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 3\n");
-	// 	 printf("w: .%s.\n", get_next_line(fd_w));
-	// 	 printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 4\n");
-	// 	 printf("w: .%s.\n", get_next_line(fd_w));
+	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 1\n");
+	// 	printf("w: .%s.\n", get_next_line(fd_w));
+	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 2\n");
+	// 	printf("w: .%s.\n", get_next_line(fd_w));
+	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 3\n");
+	// 	printf("w: .%s.\n", get_next_line(fd_w));
+	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 4\n");
+	// 	printf("w: .%s.\n", get_next_line(fd_w));
 	// }
 	// if (fd_x > 0)
 	// {
- 	// 	 printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 1\n");
-	// 	 printf("x: .%s.\n", get_next_line(fd_x));
-	// 	 printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 2\n");
-	// 	  printf("x: .%s.\n", get_next_line(fd_x));
-	// 	 printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 3\n");
-	// 	 printf("x: .%s.\n", get_next_line(fd_x));
-	// 	 printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 4\n");
-	// 	 printf("x: .%s.\n", get_next_line(fd_x));
-
+ 	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 1\n");
+	// 	printf("x: .%s.\n", get_next_line(fd_x));
+	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 2\n");
+	// 	printf("x: .%s.\n", get_next_line(fd_x));
+	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 3\n");
+	// 	printf("x: .%s.\n", get_next_line(fd_x));
+	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 4\n");
+	// 	printf("x: .%s.\n", get_next_line(fd_x));
 	// }
 	// if (fd_y > 0)
 	// {
