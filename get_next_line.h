@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/10 14:19:12 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/15 09:22:32 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/15 14:58:26 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,11 +28,13 @@ typedef	struct	s_list
 	int				eof;
 }	t_list;
 
-void	*ft_calloc(size_t count, size_t size);
+// void	*ft_calloc(size_t count, size_t size);
 char	*ft_strchr(const char *s, int c);
-void	ft_lstclear(t_list **head);
+void	ft_lstclear(t_list **head, int clear);
+// int		ft_lstclear(t_list **head, int clear);
 
-t_list	*ft_lstaddnew(t_list **head, int blank, int calloc);
+
+t_list	*ft_lstaddnew(t_list **head, int blank);
 t_list 	*ft_lstsplit(t_list *last, char *newline);
 int 	ft_lststrlen(t_list *head, t_list *penul);
 char	*ft_lststrcat(t_list **head, t_list *penul);

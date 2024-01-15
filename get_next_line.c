@@ -6,13 +6,14 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/12 07:07:10 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/15 09:22:36 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/15 14:58:37 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+#include <stdio.h>
 
-t_list	*ft_lstaddnew(t_list **head, int csize, int calloc)
+t_list	*ft_lstaddnew(t_list **head, int csize)
 {
 	t_list	*new;
 	t_list	*last;
@@ -24,15 +25,6 @@ t_list	*ft_lstaddnew(t_list **head, int csize, int calloc)
 	new->prev = 0;
 	new->nl = 0;
 	new->eof = 0;
-	if (calloc == 1)
-		new->str = ft_calloc(csize, sizeof(char));
-	else
-	{
-		new->str = malloc(csize * sizeof(char));
-		new->str[csize - 1] = '\0';
-	}
-	if (!(new->str))
-		return (0);
 	if (!(*head))
 		*head = new;
 	else
@@ -43,6 +35,9 @@ t_list	*ft_lstaddnew(t_list **head, int csize, int calloc)
 		last->next = new;
 		new->prev = last;
 	}
+	new->str = malloc(csize * sizeof(char));
+	if (!(new->str))
+		return (0);
 	return (new);
 }
 
@@ -57,9 +52,10 @@ t_list	*ft_lstsplit(t_list *last, char *newline)
 	newline++;
 	if (*newline != '\0')
 	{
-		new = ft_lstaddnew(&last, newlen + 1, 0);
+		new = ft_lstaddnew(&last, newlen + 1);
 		if (!new)
 			return (0);
+		new->str[newlen] = '\0';
 		i = -1;
 		while (i++ < newlen)
 			new->str[i] = *(newline + i);
@@ -76,7 +72,7 @@ t_list	*ft_lstsplit(t_list *last, char *newline)
 
 int	ft_lststrlen(t_list *head, t_list *last)
 {
-	int	totlen;
+	int		totlen;
 	char	*temp;
 
 	totlen = 0;
@@ -111,11 +107,10 @@ char	*ft_lststrcat(t_list **head, t_list *last)
 
 	len = ft_lststrlen(*head, last);
 	if (!len)
-	{
-		ft_lstclear(head);
 		return (0);
-	}
 	fullline = malloc((len + 1) * sizeof(char));
+	if (!fullline)
+		return (0);
 	fullline[len] = '\0';
 	i = 0;
 	while (i < len && ((*head)->next))
@@ -126,13 +121,13 @@ char	*ft_lststrcat(t_list **head, t_list *last)
 		*head = (*head)->next;
 	}
 	if (i == len)
-		ft_lstclear(&(*head)->prev);
+		ft_lstclear(&(*head)->prev, 0);
 	else
 	{
 		j = 0;
 		while ((*head)->str[j])
 			fullline[i++] = (*head)->str[j++];
-		ft_lstclear(head);
+		ft_lstclear(head, 0);
 	}
 	return (fullline);
 }
@@ -151,25 +146,40 @@ char	*get_next_line(int fd)
 	last = head;
 	if (read(fd, 0, 0) < 0)
 	{
-		read_r = -1;
-		ft_lstclear(&head);
+		ft_lstclear(&head, 0);
 		return (0);
 	}
-	if (head && head->eof == 1)
-		read_r = 0;
 	if (head && ft_strchr(head->str, '\n'))
 		newline = ft_strchr(head->str, '\n');
 	while (read_r > 0 && !newline)
 	{
-		last = ft_lstaddnew(&head, BUFFER_SIZE + 1, 1);
+		last = ft_lstaddnew(&head, BUFFER_SIZE + 1);
+		if (!last)
+		{
+			ft_lstclear(&head, 1);
+			return (0);
+		}
 		read_r = read(fd, last->str, BUFFER_SIZE);
+		last->str[read_r] = '\0';
 		newline = ft_strchr(last->str, '\n');
 	}
 	if (read_r == 0)
 		last->eof = 1;
 	if (read_r >= 0 && newline)
+	{
 		last = ft_lstsplit(last, newline);
+		if (!last)
+		{
+			ft_lstclear(&head, 1);
+			return (0);
+		}
+	}	
 	else if (read_r < 0)
-		ft_lstclear(&last);
-	return (ft_lststrcat(&head, last));
+		ft_lstclear(&head, 1);
+	newline = ft_lststrcat(&head, last);
+	if (!newline)
+	{
+		ft_lstclear(&head, 1);
+	}
+	return (newline);
 }
