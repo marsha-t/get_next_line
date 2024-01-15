@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/12 07:07:10 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/15 09:09:08 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/15 09:22:36 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ t_list	*ft_lstsplit(t_list *last, char *newline)
 	int		i;
 
 	last->nl = 1;
-	newlen = ft_strlen(last->str) - (newline - last->str) - 1;
+	newlen = ft_strchr(last->str, '\0') - newline - 1;
 	newline++;
 	if (*newline != '\0')
 	{
@@ -71,56 +71,33 @@ t_list	*ft_lstsplit(t_list *last, char *newline)
 		*newline = '\0';
 		return (new);
 	}
-	else
-		return (last);
+	return (last);
 }
-
-// int	ft_lststrlen(t_list *head, t_list *last)
-// {
-// 	int	totlen;
-// 	char	*temp;
-
-// 	totlen = 0;
-// 	if (head == last)
-// 	{
-// 		// totlen = ft_strlen(head->str);
-// 		temp = head->str;
-// 		while (*temp++)
-// 			totlen++;
-// 	}
-// 	else
-// 	{
-// 		while (head->nl == 0 && head->eof == 0)
-// 		{
-// 			temp = head->str;
-// 			while (*temp++)
-// 				totlen++;
-// 			// totlen += ft_strlen(head->str);
-// 			head = head->next;
-// 		}
-// 		// totlen += ft_strlen(head->str);
-// 		temp = head->str;
-// 		while (*temp++)
-// 			totlen++;
-// 	}
-// 	return (totlen);
-// }
 
 int	ft_lststrlen(t_list *head, t_list *last)
 {
 	int	totlen;
-	
+	char	*temp;
+
 	totlen = 0;
 	if (head == last)
-		totlen = ft_strlen(head->str);
+	{
+		temp = head->str;
+		while (*temp++)
+			totlen++;
+	}
 	else
 	{
 		while (head->nl == 0 && head->eof == 0)
 		{
-			totlen += ft_strlen(head->str);
+			temp = head->str;
+			while (*temp++)
+				totlen++;
 			head = head->next;
 		}
-		totlen += ft_strlen(head->str);
+		temp = head->str;
+		while (*temp++)
+			totlen++;
 	}
 	return (totlen);
 }
@@ -178,9 +155,9 @@ char	*get_next_line(int fd)
 		ft_lstclear(&head);
 		return (0);
 	}
-	if (read_r >= 0 && head && head->eof == 1)
+	if (head && head->eof == 1)
 		read_r = 0;
-	if (read_r >= 0 && head && ft_strchr(head->str, '\n'))
+	if (head && ft_strchr(head->str, '\n'))
 		newline = ft_strchr(head->str, '\n');
 	while (read_r > 0 && !newline)
 	{

@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/15 10:44:44 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/15 09:09:15 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/15 09:22:24 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,16 +34,6 @@ void	*ft_calloc(size_t count, size_t size)
 		temp++;
 	}
 	return (ptr);
-}
-
-int	ft_strlen(char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i])
-		i++;
-	return (i);
 }
 
 char	*ft_strchr(const char *s, int c)
