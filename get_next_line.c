@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/12 07:07:10 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/15 15:26:36 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/15 15:28:08 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -146,7 +146,7 @@ char	*get_next_line(int fd)
 	read_r = 1;
 	last = head;
 	if (read(fd, 0, 0) < 0)
-		read_r = ft_lstclear(&head, 1);
+		read_r = -1;
 	if (read_r >= 0 && head && ft_strchr(head->str, '\n'))
 		newline = ft_strchr(head->str, '\n');
 	while (read_r > 0 && !newline)
