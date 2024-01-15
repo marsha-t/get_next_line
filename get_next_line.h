@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/10 14:19:12 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/13 10:55:38 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/15 09:09:03 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,8 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <fcntl.h>
 # include <limits.h>
-# include <stdint.h> //test
 
-# define BUFFER_SIZE 5
 
 typedef	struct	s_list
 {
@@ -36,7 +33,7 @@ int		ft_strlen(char *str);
 char	*ft_strchr(const char *s, int c);
 void	ft_lstclear(t_list **head);
 
-t_list	*ft_lstaddnew(t_list **head, int blank);
+t_list	*ft_lstaddnew(t_list **head, int blank, int calloc);
 t_list 	*ft_lstsplit(t_list *last, char *newline);
 int 	ft_lststrlen(t_list *head, t_list *penul);
 char	*ft_lststrcat(t_list **head, t_list *penul);
