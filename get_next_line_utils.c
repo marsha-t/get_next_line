@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/15 10:44:44 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/15 14:58:32 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/15 15:26:25 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,13 +25,13 @@ char	*ft_strchr(const char *s, int c)
 	return (0);
 }
 
-void	ft_lstclear(t_list **lst, int forward)
+int	ft_lstclear(t_list **lst, int forward)
 {
 	t_list	*start;
 	t_list	*next;
 
 	if (!lst || !(*lst))
-		return ;
+		return (-1);
 	start = *lst;
 	next = 0;
 	while (start)
@@ -46,5 +46,5 @@ void	ft_lstclear(t_list **lst, int forward)
 		start = next;
 	}
 	(*lst) = 0;
+	return (-1);
 }
-

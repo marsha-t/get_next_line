@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/12 07:07:10 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/15 14:58:37 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/15 15:26:36 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,6 +132,7 @@ char	*ft_lststrcat(t_list **head, t_list *last)
 	return (fullline);
 }
 
+
 char	*get_next_line(int fd)
 {
 	static t_list	*head;
@@ -145,41 +146,30 @@ char	*get_next_line(int fd)
 	read_r = 1;
 	last = head;
 	if (read(fd, 0, 0) < 0)
-	{
-		ft_lstclear(&head, 0);
-		return (0);
-	}
-	if (head && ft_strchr(head->str, '\n'))
+		read_r = ft_lstclear(&head, 1);
+	if (read_r >= 0 && head && ft_strchr(head->str, '\n'))
 		newline = ft_strchr(head->str, '\n');
 	while (read_r > 0 && !newline)
 	{
 		last = ft_lstaddnew(&head, BUFFER_SIZE + 1);
 		if (!last)
+			read_r = -1;
+		else
 		{
-			ft_lstclear(&head, 1);
-			return (0);
+			read_r = read(fd, last->str, BUFFER_SIZE);
+			last->str[read_r] = '\0';
+			newline = ft_strchr(last->str, '\n');
 		}
-		read_r = read(fd, last->str, BUFFER_SIZE);
-		last->str[read_r] = '\0';
-		newline = ft_strchr(last->str, '\n');
 	}
 	if (read_r == 0)
 		last->eof = 1;
 	if (read_r >= 0 && newline)
-	{
 		last = ft_lstsplit(last, newline);
-		if (!last)
-		{
-			ft_lstclear(&head, 1);
-			return (0);
-		}
-	}	
-	else if (read_r < 0)
-		ft_lstclear(&head, 1);
-	newline = ft_lststrcat(&head, last);
-	if (!newline)
-	{
-		ft_lstclear(&head, 1);
-	}
+	if (read_r >= 0 && last)
+		newline = ft_lststrcat(&head, last);
+	if ((!last || !newline || read_r < 0))
+		read_r = ft_lstclear(&head, 1);
+	if (read_r < 0)
+		return (0);
 	return (newline);
 }
