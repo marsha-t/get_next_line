@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/10 14:19:12 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/15 15:26:12 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/16 09:44:53 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@
 # include <stdlib.h>
 # include <limits.h>
 
-
 typedef	struct	s_list
 {
 	struct s_list	*next;
@@ -29,7 +28,7 @@ typedef	struct	s_list
 }	t_list;
 
 char	*ft_strchr(const char *s, int c);
-int		ft_lstclear(t_list **head, int clear);
+void	*ft_lstclear(t_list **head, int clear);
 
 t_list	*ft_lstaddnew(t_list **head, int blank);
 t_list 	*ft_lstsplit(t_list *last, char *newline);
