@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/10 14:19:12 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/16 09:44:53 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/16 09:46:26 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,5 @@ t_list 	*ft_lstsplit(t_list *last, char *newline);
 int 	ft_lststrlen(t_list *head, t_list *penul);
 char	*ft_lststrcat(t_list **head, t_list *penul);
 char	*get_next_line(int fd);
-
 
 #endif
