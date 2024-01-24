@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/10 14:19:12 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/16 13:26:30 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/24 08:12:08 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,10 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 123123123123
+# endif
 
 typedef struct s_list
 {

@@ -6,12 +6,13 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/10 14:22:27 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/14 16:56:50 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/24 08:12:44 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 #include <stdio.h>
+#include <fcntl.h>
 
 int	main(void)
 {
@@ -28,17 +29,17 @@ int	main(void)
 	fd_z = open("z.txt", O_RDONLY);
 	// printf("%d, %d, %d, %d\n", fd_w, fd_x, fd_y, fd_z);
 
-	// if (fd_w > 0)
-	// {
-	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 1\n");
-	// 	printf("w: .%s.\n", get_next_line(fd_w));
-	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 2\n");
-	// 	printf("w: .%s.\n", get_next_line(fd_w));
-	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 3\n");
-	// 	printf("w: .%s.\n", get_next_line(fd_w));
-	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 4\n");
-	// 	printf("w: .%s.\n", get_next_line(fd_w));
-	// }
+	if (fd_w > 0)
+	{
+		printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 1\n");
+		printf("w: .%s.\n", get_next_line(fd_w));
+		printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 2\n");
+		printf("w: .%s.\n", get_next_line(fd_w));
+		printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 3\n");
+		printf("w: .%s.\n", get_next_line(fd_w));
+		printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 4\n");
+		printf("w: .%s.\n", get_next_line(fd_w));
+	}
 	// if (fd_x > 0)
 	// {
  	// 	printf("\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\call 1\n");

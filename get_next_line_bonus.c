@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/12 07:07:10 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/16 13:26:39 by mateo            ###   ########.fr       */
+/*   Updated: 2024/01/17 13:42:37 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ char	*ft_lststrcat_setup(t_list **head, t_list *last)
 
 char	*gnl_setup(int fd, char **newline, int *read_r, t_list **head)
 {
-	if (fd < 0 || BUFFER_SIZE < 1)
+	if (fd < 0 || BUFFER_SIZE < 1 || fd >= OPEN_MAX)
 		return (0);
 	*newline = 0;
 	*read_r = 1;
